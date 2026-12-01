@@ -1,5 +1,5 @@
 frappe.after_ajax(() => {
-	const ALLOWED    = ['Task'];
+	const ALLOWED    = ['Task', 'Daily Report'];
 	const WORKSPACE  = 'Projects';
 
 	function is_restricted_supervisor() {

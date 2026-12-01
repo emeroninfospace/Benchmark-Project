@@ -1,6 +1,6 @@
 {
  "charts": [],
- "content": "[{\"id\":\"pN0HC13nKh\",\"type\":\"header\",\"data\":{\"text\":\"<span class=\\\"h4\\\">Benchmark</span>\",\"col\":12}},{\"id\":\"rYoNePPEOB\",\"type\":\"paragraph\",\"data\":{\"text\":\"Master Doctypes\",\"col\":12}},{\"id\":\"fxGRgDJTMW\",\"type\":\"shortcut\",\"data\":{\"shortcut_name\":\"Lead\",\"col\":3}},{\"id\":\"kUxbZBT7vo\",\"type\":\"shortcut\",\"data\":{\"shortcut_name\":\"Site Visit\",\"col\":3}},{\"id\":\"EqmhcGYxea\",\"type\":\"shortcut\",\"data\":{\"shortcut_name\":\"Bill of Quantity\",\"col\":3}},{\"id\":\"pRod3E_4rp\",\"type\":\"shortcut\",\"data\":{\"shortcut_name\":\"Quotation\",\"col\":3}},{\"id\":\"Xys9X6NTo8\",\"type\":\"shortcut\",\"data\":{\"shortcut_name\":\"Sales Invoice\",\"col\":3}},{\"id\":\"t1NeP3maDe\",\"type\":\"shortcut\",\"data\":{\"shortcut_name\":\"Project\",\"col\":3}},{\"id\":\"MpCBwF7CQq\",\"type\":\"shortcut\",\"data\":{\"shortcut_name\":\"Project Schedule\",\"col\":3}},{\"id\":\"bmBswt00zN\",\"type\":\"shortcut\",\"data\":{\"shortcut_name\":\"Task\",\"col\":3}},{\"id\":\"byLp03cc-b\",\"type\":\"shortcut\",\"data\":{\"shortcut_name\":\"Material Request\",\"col\":3}},{\"id\":\"iPfGbYG29n\",\"type\":\"shortcut\",\"data\":{\"shortcut_name\":\"Purchase Order\",\"col\":3}},{\"id\":\"IXEwjmdKzU\",\"type\":\"shortcut\",\"data\":{\"shortcut_name\":\"Customer\",\"col\":3}},{\"id\":\"DSk9ACLUgF\",\"type\":\"spacer\",\"data\":{\"col\":12}},{\"id\":\"7jFKw0EjHx\",\"type\":\"card\",\"data\":{\"card_name\":\"Project Management\",\"col\":4}},{\"id\":\"7Y6oVO6Cc9\",\"type\":\"card\",\"data\":{\"card_name\":\"Subcontract Info\",\"col\":4}},{\"id\":\"NyeMjKhSh2\",\"type\":\"card\",\"data\":{\"card_name\":\"Reports & Analytics\",\"col\":4}},{\"id\":\"rPjAZWfVaa\",\"type\":\"spacer\",\"data\":{\"col\":12}},{\"id\":\"3AInNP6eQi\",\"type\":\"custom_block\",\"data\":{\"custom_block_name\":\"Task Dashboard\",\"col\":12}}]",
+ "content": "[{\"id\":\"pN0HC13nKh\",\"type\":\"header\",\"data\":{\"text\":\"<span class=\\\"h4\\\">Benchmark</span>\",\"col\":12}},{\"id\":\"rYoNePPEOB\",\"type\":\"paragraph\",\"data\":{\"text\":\"Master Doctypes\",\"col\":12}},{\"id\":\"fxGRgDJTMW\",\"type\":\"shortcut\",\"data\":{\"shortcut_name\":\"Lead\",\"col\":3}},{\"id\":\"kUxbZBT7vo\",\"type\":\"shortcut\",\"data\":{\"shortcut_name\":\"Site Visit\",\"col\":3}},{\"id\":\"EqmhcGYxea\",\"type\":\"shortcut\",\"data\":{\"shortcut_name\":\"Bill of Quantity\",\"col\":3}},{\"id\":\"pRod3E_4rp\",\"type\":\"shortcut\",\"data\":{\"shortcut_name\":\"Quotation\",\"col\":3}},{\"id\":\"Xys9X6NTo8\",\"type\":\"shortcut\",\"data\":{\"shortcut_name\":\"Sales Invoice\",\"col\":3}},{\"id\":\"t1NeP3maDe\",\"type\":\"shortcut\",\"data\":{\"shortcut_name\":\"Project\",\"col\":3}},{\"id\":\"MpCBwF7CQq\",\"type\":\"shortcut\",\"data\":{\"shortcut_name\":\"Project Schedule\",\"col\":3}},{\"id\":\"bmBswt00zN\",\"type\":\"shortcut\",\"data\":{\"shortcut_name\":\"Task\",\"col\":3}},{\"id\":\"xLd6GncfBA\",\"type\":\"shortcut\",\"data\":{\"shortcut_name\":\"Daily Report\",\"col\":3}},{\"id\":\"byLp03cc-b\",\"type\":\"shortcut\",\"data\":{\"shortcut_name\":\"Material Request\",\"col\":3}},{\"id\":\"iPfGbYG29n\",\"type\":\"shortcut\",\"data\":{\"shortcut_name\":\"Purchase Order\",\"col\":3}},{\"id\":\"IXEwjmdKzU\",\"type\":\"shortcut\",\"data\":{\"shortcut_name\":\"Customer\",\"col\":3}},{\"id\":\"DSk9ACLUgF\",\"type\":\"spacer\",\"data\":{\"col\":12}},{\"id\":\"7jFKw0EjHx\",\"type\":\"card\",\"data\":{\"card_name\":\"Project Management\",\"col\":4}},{\"id\":\"7Y6oVO6Cc9\",\"type\":\"card\",\"data\":{\"card_name\":\"Subcontract Info\",\"col\":4}},{\"id\":\"NyeMjKhSh2\",\"type\":\"card\",\"data\":{\"card_name\":\"Reports & Analytics\",\"col\":4}},{\"id\":\"rPjAZWfVaa\",\"type\":\"spacer\",\"data\":{\"col\":12}},{\"id\":\"3AInNP6eQi\",\"type\":\"custom_block\",\"data\":{\"custom_block_name\":\"Task Dashboard\",\"col\":12}}]",
  "creation": "2026-02-03 12:56:44.746047",
  "custom_blocks": [
   {
@@ -22,7 +22,7 @@
    "hidden": 0,
    "is_query_report": 0,
    "label": "Project Management",
-   "link_count": 4,
+   "link_count": 5,
    "link_type": "DocType",
    "onboard": 0,
    "type": "Card Break"
@@ -63,6 +63,16 @@
    "label": "Project Schedule",
    "link_count": 0,
    "link_to": "Project Schedule",
+   "link_type": "DocType",
+   "onboard": 0,
+   "type": "Link"
+  },
+  {
+   "hidden": 0,
+   "is_query_report": 0,
+   "label": "Daily Report",
+   "link_count": 0,
+   "link_to": "Daily Report",
    "link_type": "DocType",
    "onboard": 0,
    "type": "Link"
@@ -146,7 +156,7 @@
    "type": "Link"
   }
  ],
- "modified": "2026-06-23 08:13:24.620522",
+ "modified": "2026-12-01 10:00:00.000000",
  "modified_by": "Administrator",
  "module": "Benchmark Project",
  "name": "Benchmark",
@@ -244,6 +254,15 @@
    "label": "Bill of Quantity",
    "link_to": "Bill of Quantity",
    "stats_filter": "[]",
+   "type": "DocType"
+  },
+  {
+   "color": "Blue",
+   "doc_view": "List",
+   "format": "{} Today",
+   "label": "Daily Report",
+   "link_to": "Daily Report",
+   "stats_filter": "[[\"Daily Report\", \"report_date\", \"Timespan\", \"today\"]]",
    "type": "DocType"
   }
  ],

@@ -60,3 +60,15 @@ The app installs the **Benchmark Building Contracting** Letter Head (header and 
 - The patch `set_benchmark_letter_head` (runs once on `bench migrate`) makes it the default and every Company's default letter head, turns on *Repeat Header and Footer* in Print Settings, and points existing documents that stored another letter head at it.
 
 Replace the PNGs with higher-resolution artwork (same file names) for sharper printing.
+
+### Notifications and Daily Reports
+
+All notifications are bell notifications (Notification Log) with the unread count:
+
+- **Task assigned:** Frappe notifies the assignee on every *Assign To*; the app adds the project, due date and priority to that notification.
+- **Task completed:** the project's manager is notified.
+- **Daily Report created:** the project's manager is notified.
+
+The project's manager is the new *Project Manager* field on Project; if it is empty, all enabled users with the *Projects Manager* role are notified. Nobody is notified about their own action.
+
+**Daily Report** (Supervisor, Projects User and Projects Manager): reported by, date, project, a multi-select of the project's tasks, a Work Details table (task, description, attachment), plus a description and an attachment outside the table. The *Daily Report* shortcuts on the Project Dashboard and Benchmark workspaces show today's count.
