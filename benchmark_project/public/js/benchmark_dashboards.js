@@ -153,6 +153,7 @@
 @keyframes bmd-pop { from { opacity:0; transform: scale(.6) rotate(-8deg); } }
 .c3{grid-column:span 3}.c4{grid-column:span 4}.c5{grid-column:span 5}.c6{grid-column:span 6}.c7{grid-column:span 7}.c8{grid-column:span 8}.c12{grid-column:span 12}
 @container (max-width: 1080px) { .c3,.c4,.c5{grid-column:span 6} .c7,.c8{grid-column:span 12} .bmd-hero.c4{grid-column:span 5} .bmd-tiles.c8{grid-column:span 7; grid-template-columns: repeat(2, minmax(0,1fr));} .bmd-tile-spark{display:none} }
+@container (max-width: 1080px) { .bmd-card.md-full { grid-column: span 12; } }
 @container (max-width: 720px) { .c3,.c4,.c5,.c6,.c7,.c8,.bmd-hero.c4,.bmd-tiles.c8{grid-column:span 12} .bmd-tiles{grid-template-columns: repeat(2, minmax(0,1fr)) !important;} .bmd-tile-spark { display:none; } }
 
 /* ---------- cards ---------- */
@@ -1417,7 +1418,7 @@
 
 		renderInsights(items) {
 			const box = this.el.querySelector("[data-insights]");
-			const list = items.filter(Boolean).slice(0, 4);
+			const list = items.filter(Boolean).slice(0, 5);
 			box.style.display = list.length ? "" : "none";
 			box.innerHTML = list
 				.map((x, i) => `<div class="bmd-insight tone-${x.tone || "info"}" style="--i:${i}" ${routeAttr(x.route)}><span class="ic">${icon(x.icon || "spark")}</span><span>${x.html}</span></div>`)
@@ -2060,6 +2061,13 @@
 				if (x.open_tasks) out.push({ tone: x.overdue_tasks ? "warning" : "good", icon: "tasks", html: `<b>${count(x.overdue_tasks)}</b> ${esc(t("of"))} ${count(x.open_tasks)} ${esc(t("open tasks are overdue"))}` });
 				if (x.estimated) out.push({ tone: "info", icon: "receipt", html: `${esc(t("Billed"))} <b>${pct((x.billed / x.estimated) * 100)}</b> ${esc(t("of estimate"))}` });
 			}
+			const dr = d.section("daily_reports");
+			if (dr.state === "ok" && dr.data.active_projects)
+				out.push(
+					dr.data.missing_count
+						? { tone: "warning", icon: "file", html: `<b>${count(dr.data.missing_count)}</b> ${esc(t(dr.data.missing_count === 1 ? "active project has no daily report today" : "active projects have no daily report today"))}`, route: ["Form", "Daily Report", "new"] }
+						: { tone: "good", icon: "check", html: esc(t("Daily reports in for every active project today")) }
+				);
 			if (b.state === "ok") {
 				const over = b.data.items.filter((i) => num(i.estimated) && num(i.actual) > num(i.estimated));
 				if (over.length) out.push({ tone: "critical", icon: "alert", html: `<b>${esc(over[0].label)}</b> ${esc(t("is over budget"))} (${pct((over[0].actual / over[0].estimated) * 100)})`, route: ["Form", "Project", over[0].project] });
@@ -2168,6 +2176,72 @@
 				const { body } = d.card("c4", t("Tasks by status"), { sub: t("All tasks, as of today") });
 				if (s.state !== "ok" || !s.data.items.length) body.innerHTML = stateHtml(s, t("No tasks yet"));
 				else body.innerHTML = bars(s.data.items, { format: count, share: true, color: "var(--s7)", route: (x) => ["List", "Task", { status: x.status }] });
+			}
+
+			// Daily reports: trend
+			d.trendCard("report_trend", {
+				key: "proj-reports",
+				title: t("Daily reports"),
+				sub: t("filed by the team"),
+				colors: ["var(--s3)"],
+				format: (v) => count(v),
+				emptyMsg: t("No daily reports in this period"),
+				height: 440,
+				pick: (b) => ["List", "Daily Report", { report_date: ["Between", [b.start, b.end]] }],
+			});
+
+			// Daily reports: today
+			{
+				const s = d.section("daily_reports");
+				const { body } = d.card("c4", t("Reporting today"), {
+					cls: "md-full",
+					sub: t("Active projects with a report today"),
+					link: { label: t("New report"), route: ["Form", "Daily Report", "new"] },
+				});
+				if (s.state !== "ok") body.innerHTML = stateHtml(s);
+				else {
+					const x = s.data;
+					const share = x.active_projects ? (x.today / x.active_projects) * 100 : 0;
+					let html = `<div style="display:flex;align-items:center;gap:16px">
+						${ring(share, { size: 84, color: share >= 80 ? "var(--good)" : share >= 40 ? "var(--warning)" : "var(--critical)", label: `<span style="font-size:15px">${d.num("rep-share", share, (v) => pct(v))}</span>` })}
+						<div><div style="font-size:22px;font-weight:700">${d.num("rep-today-2", x.today, count)} <span style="font-size:13px;font-weight:500;color:var(--ink-2)">/ ${count(x.active_projects)} ${esc(t("projects"))}</span></div>
+						<div class="bmd-card-s">${d.num("rep-total", x.total, count)} ${esc(t("reports this period"))} ${deltaHtml(x.total, x.prev_total, true)}</div></div></div>`;
+					if (x.missing_count) {
+						html += `<div class="bmd-divider"></div><div class="bmd-mini-h">${pill(`${count(x.missing_count)} ${t("without a report today")}`, "warning")}</div>
+							<div class="bmd-bars" style="gap:4px">${x.missing_today
+								.map(
+									(p) => `<div class="bmd-bar-row" ${routeAttr(["Form", "Project", p.project])} style="display:flex;justify-content:space-between;gap:8px;font-size:12.5px">
+										<span class="bmd-bar-label">${esc(p.label)}</span><span class="bmd-card-s" style="margin:0">${esc(p.project)}</span></div>`
+								)
+								.join("")}${x.missing_count > x.missing_today.length ? `<div class="bmd-card-s">+ ${count(x.missing_count - x.missing_today.length)} ${esc(t("more"))}</div>` : ""}</div>`;
+					} else if (x.active_projects) {
+						html += `<div class="bmd-divider"></div>${pill(t("Every active project has reported today"), "good")}`;
+					}
+					if (x.reporters.length) {
+						html += `<div class="bmd-divider"></div><div class="bmd-mini-h">${esc(t("Top reporters this period"))}</div>` +
+							bars(x.reporters, { format: count, color: "var(--s3)", route: (r) => ["List", "Daily Report", { reported_by: r.user }] });
+					}
+					body.innerHTML = html;
+				}
+			}
+
+			// Daily reports: latest
+			{
+				const s = d.section("daily_reports");
+				const { body } = d.card("c12", t("Latest daily reports"), { link: { label: t("View all"), route: ["List", "Daily Report", {}] } });
+				if (s.state !== "ok" || !s.data.recent.length) body.innerHTML = stateHtml(s, t("No daily reports yet"));
+				else
+					body.innerHTML = table(
+						[
+							{ label: t("Report"), value: (r) => r.name, cls: "strong" },
+							{ label: t("Date"), value: (r) => fmtDate(r.report_date, true), cls: "muted" },
+							{ label: t("Reported by"), value: (r) => r.reported_by_name || r.reported_by },
+							{ label: t("Project"), html: (r) => `<div class="ellipsis">${esc(r.project_name || r.project)}</div>` },
+							{ label: t("Tasks"), num: 1, value: (r) => count(r.tasks || 0) },
+						],
+						s.data.recent,
+						(r) => ["Form", "Daily Report", r.name]
+					);
 			}
 
 			// Budget vs actual
