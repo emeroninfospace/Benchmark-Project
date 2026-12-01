@@ -172,7 +172,16 @@ doc_events = {
         "on_cancel": "benchmark_project.events.sales_invoice.on_cancel"
     },
     "Task": {
-        "on_update": "benchmark_project.events.task.update_parent_task_progress"
+        "on_update": [
+            "benchmark_project.events.task.update_parent_task_progress",
+            "benchmark_project.notifications.on_task_update"
+        ]
+    },
+    "Daily Report": {
+        "after_insert": "benchmark_project.notifications.on_daily_report_insert"
+    },
+    "Notification Log": {
+        "before_insert": "benchmark_project.notifications.enrich_assignment"
     },
     "Site Visit": {
         "on_submit": "benchmark_project.events.lead.on_site_visit_submit"

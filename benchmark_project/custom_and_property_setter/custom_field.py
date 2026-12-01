@@ -64,6 +64,15 @@ CREATE_FIELDS={
                 "insert_after": "location"
             },
             {
+                "fieldname": "custom_project_manager",
+                "label": "Project Manager",
+                "fieldtype": "Link",
+                "options": "User",
+                "insert_after": "priority",
+                "in_standard_filter": 1,
+                "description": "Receives notifications when tasks in this project are completed and when daily reports are submitted."
+            },
+            {
                 "fieldname": "custom_connections",
                 "label": "Connections",
                 "fieldtype": "Tab Break",

@@ -1029,6 +1029,100 @@ def _proj_subcontract(c):
 	return {"ordered": orders.amt, "orders": cint(orders.n), "invoiced": invoices.amt, "paid": invoices.paid}
 
 
+def _proj_company_projects(c):
+	"""Names of all the company's projects (Daily Report has no company field)."""
+	return c.once(
+		"company_projects",
+		lambda: frappe.get_list(
+			"Project", filters={"company": c.f.company}, pluck="name", limit_page_length=0
+		),
+	)
+
+
+def _report_filters(c):
+	projects = _proj_company_projects(c)
+	return [["project", "in", projects or ["__none__"]]]
+
+
+def _proj_report_trend(c):
+	"""Daily reports filed per bucket of the selected period (and the period before)."""
+	_require_read("Daily Report")
+	frame = _trend_frame(c.f)
+	n = {"n": "count(name)"}
+
+	def value(r):
+		return cint(r.n)
+
+	base = _report_filters(c)
+	reports = _series(frame, "Daily Report", "report_date", n, base, value)
+	prev = _series(frame, "Daily Report", "report_date", n, base, value, previous=True)
+	return _trend_payload(frame, [{"key": "reports", "name": _("Daily reports"), "values": reports}], prev)
+
+
+def _proj_daily_reports(c):
+	"""Totals, who reported, which active projects have no report today, latest reports."""
+	_require_read("Daily Report")
+	f = c.f
+	base = _report_filters(c)
+	period = [*base, ["report_date", "between", [f.from_date, f.to_date]]]
+	total = _count("Daily Report", period)
+	prev_total = _count("Daily Report", [*base, ["report_date", "between", [f.prev_from, f.prev_to]]])
+
+	now = getdate(today())
+	reported_today = set(
+		frappe.get_list(
+			"Daily Report", filters=[*base, ["report_date", "=", now]], pluck="project", limit_page_length=0
+		)
+	)
+	open_projects = _proj_open(c) if frappe.has_permission("Project", "read") else []
+	missing = [
+		{"project": p.name, "label": p.project_name or p.name}
+		for p in open_projects
+		if p.name not in reported_today
+	]
+
+	reporters = _agg(
+		"Daily Report",
+		"reported_by",
+		{"n": "count(name)", "uname": "max(reported_by_name)"},
+		period,
+		limit=6,
+	)
+
+	recent = frappe.get_list(
+		"Daily Report",
+		filters=base,
+		fields=["name", "report_date", "reported_by", "reported_by_name", "project", "project_name"],
+		order_by="report_date desc, creation desc",
+		limit_page_length=8,
+	)
+	if recent:
+		counts = dict(
+			frappe.get_all(
+				"Daily Report Task",
+				filters={"parenttype": "Daily Report", "parent": ["in", [r.name for r in recent]]},
+				fields=["parent", "count(name) as n"],
+				group_by="parent",
+				as_list=True,
+			)
+		)
+		for r in recent:
+			r.tasks = cint(counts.get(r.name))
+
+	return {
+		"total": total,
+		"prev_total": prev_total,
+		"today": len(reported_today),
+		"active_projects": len(open_projects),
+		"missing_today": missing[:8],
+		"missing_count": len(missing),
+		"reporters": [
+			{"label": r.uname or r.grp, "value": cint(r.n), "user": r.grp} for r in reporters if r.grp
+		],
+		"recent": recent,
+	}
+
+
 def _proj_coverage(c):
 	return _coverage("Project", "creation", [["company", "=", c.f.company]], _("projects"))
 
@@ -1043,6 +1137,8 @@ PROJECT_SECTIONS = {
 	"task_status": _proj_task_status,
 	"due_tasks": _proj_due_tasks,
 	"subcontract": _proj_subcontract,
+	"report_trend": _proj_report_trend,
+	"daily_reports": _proj_daily_reports,
 }
 
 
