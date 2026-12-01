@@ -6,3 +6,4 @@
 # Patches added in this section will be executed after doctypes are migrated
 benchmark_project.patches.patch  01/12/2026-01
 benchmark_project.patches.set_benchmark_letter_head
+benchmark_project.patches.set_daily_report_company

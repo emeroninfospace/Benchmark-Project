@@ -10,6 +10,8 @@ class DailyReport(Document):
 	def validate(self):
 		if not self.reported_by:
 			self.reported_by = frappe.session.user
+		if self.project and not self.company:
+			self.company = frappe.db.get_value("Project", self.project, "company")
 		self.dedupe_tasks()
 		self.add_work_detail_tasks()
 		self.validate_tasks_in_project()

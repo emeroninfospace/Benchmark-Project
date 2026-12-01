@@ -12,6 +12,7 @@
   "project",
   "project_name",
   "project_manager",
+  "company",
   "section_break_tasks",
   "tasks",
   "section_break_work",
@@ -39,7 +40,8 @@
    "label": "Reported By",
    "options": "User",
    "read_only": 1,
-   "reqd": 1
+   "reqd": 1,
+   "search_index": 1
   },
   {
    "fetch_from": "reported_by.full_name",
@@ -55,7 +57,8 @@
    "in_list_view": 1,
    "in_standard_filter": 1,
    "label": "Report Date",
-   "reqd": 1
+   "reqd": 1,
+   "search_index": 1
   },
   {
    "fieldname": "column_break_main",
@@ -68,7 +71,8 @@
    "in_standard_filter": 1,
    "label": "Project",
    "options": "Project",
-   "reqd": 1
+   "reqd": 1,
+   "search_index": 1
   },
   {
    "fetch_from": "project.project_name",
@@ -84,6 +88,16 @@
    "label": "Project Manager",
    "options": "User",
    "read_only": 1
+  },
+  {
+   "fetch_from": "project.company",
+   "fieldname": "company",
+   "fieldtype": "Link",
+   "hidden": 1,
+   "label": "Company",
+   "options": "Company",
+   "read_only": 1,
+   "search_index": 1
   },
   {
    "fieldname": "section_break_tasks",
@@ -126,7 +140,7 @@
  ],
  "index_web_pages_for_search": 1,
  "links": [],
- "modified": "2026-12-01 10:00:00.000000",
+ "modified": "2026-12-01 14:00:00.000000",
  "modified_by": "Administrator",
  "module": "Benchmark Project",
  "name": "Daily Report",
