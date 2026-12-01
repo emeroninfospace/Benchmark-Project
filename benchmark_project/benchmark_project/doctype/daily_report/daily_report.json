@@ -13,8 +13,6 @@
   "project_name",
   "project_manager",
   "company",
-  "section_break_tasks",
-  "tasks",
   "section_break_work",
   "work_details",
   "section_break_notes",
@@ -100,18 +98,6 @@
    "search_index": 1
   },
   {
-   "fieldname": "section_break_tasks",
-   "fieldtype": "Section Break",
-   "label": "Tasks"
-  },
-  {
-   "description": "Select one or more tasks of this project that you worked on.",
-   "fieldname": "tasks",
-   "fieldtype": "Table MultiSelect",
-   "label": "Tasks Worked On",
-   "options": "Daily Report Task"
-  },
-  {
    "fieldname": "section_break_work",
    "fieldtype": "Section Break",
    "label": "Work Details"
@@ -120,7 +106,8 @@
    "fieldname": "work_details",
    "fieldtype": "Table",
    "label": "Work Details",
-   "options": "Daily Report Item"
+   "options": "Daily Report Item",
+   "description": "One row per task you worked on: what was done, with an optional attachment."
   },
   {
    "fieldname": "section_break_notes",
@@ -140,7 +127,7 @@
  ],
  "index_web_pages_for_search": 1,
  "links": [],
- "modified": "2026-12-01 14:00:00.000000",
+ "modified": "2026-12-01 16:00:00.000000",
  "modified_by": "Administrator",
  "module": "Benchmark Project",
  "name": "Daily Report",

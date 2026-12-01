@@ -12,29 +12,14 @@ class DailyReport(Document):
 			self.reported_by = frappe.session.user
 		if self.project and not self.company:
 			self.company = frappe.db.get_value("Project", self.project, "company")
-		self.dedupe_tasks()
-		self.add_work_detail_tasks()
 		self.validate_tasks_in_project()
 
-	def dedupe_tasks(self):
-		seen = set()
-		rows = []
-		for row in self.tasks:
-			if row.task and row.task not in seen:
-				seen.add(row.task)
-				rows.append(row)
-		self.set("tasks", rows)
-
-	def add_work_detail_tasks(self):
-		"""A task described in Work Details also counts as worked on."""
-		selected = {row.task for row in self.tasks}
-		for row in self.work_details:
-			if row.task and row.task not in selected:
-				self.append("tasks", {"task": row.task})
-				selected.add(row.task)
+	def task_names(self):
+		"""Distinct tasks reported in the Work Details table."""
+		return {row.task for row in self.work_details if row.task}
 
 	def validate_tasks_in_project(self):
-		names = {row.task for row in self.tasks if row.task}
+		names = self.task_names()
 		if not names or not self.project:
 			return
 		task_projects = dict(

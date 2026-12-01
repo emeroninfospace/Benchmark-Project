@@ -7,3 +7,4 @@
 benchmark_project.patches.patch  01/12/2026-01
 benchmark_project.patches.set_benchmark_letter_head
 benchmark_project.patches.set_daily_report_company
+benchmark_project.patches.drop_daily_report_task_selection

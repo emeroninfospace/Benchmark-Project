@@ -149,7 +149,7 @@ def on_daily_report_insert(doc, method=None):
 	)
 	if doc.get("project"):
 		subject += " " + _("on project {0}").format(_b(_project_label(doc.project)))
-	tasks = len(doc.get("tasks") or [])
+	tasks = len({row.task for row in (doc.get("work_details") or []) if row.get("task")})
 	if tasks:
 		subject += " " + _("({0} tasks)").format(tasks)
 	notify(project_managers(doc.get("project")), "Daily Report", doc.name, subject, from_user=actor)
