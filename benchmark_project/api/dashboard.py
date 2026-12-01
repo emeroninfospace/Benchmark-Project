@@ -1029,19 +1029,9 @@ def _proj_subcontract(c):
 	return {"ordered": orders.amt, "orders": cint(orders.n), "invoiced": invoices.amt, "paid": invoices.paid}
 
 
-def _proj_company_projects(c):
-	"""Names of all the company's projects (Daily Report has no company field)."""
-	return c.once(
-		"company_projects",
-		lambda: frappe.get_list(
-			"Project", filters={"company": c.f.company}, pluck="name", limit_page_length=0
-		),
-	)
-
-
 def _report_filters(c):
-	projects = _proj_company_projects(c)
-	return [["project", "in", projects or ["__none__"]]]
+	# Daily Report.company is fetched from the project and indexed.
+	return [["company", "=", c.f.company]]
 
 
 def _proj_report_trend(c):

@@ -6,6 +6,7 @@
  * (Frappe's CSS variables pierce the shadow boundary; the chart palette is
  * switched on the html[data-theme] attribute).
  *
+ * Built by `bench build` as a bundle (minified, content-hashed file name).
  * Usage from a Custom HTML Block script:
  *     benchmark_dashboards.mount(root_element, "accounting" | "sales" | "projects");
  */

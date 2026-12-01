@@ -14,9 +14,10 @@ function dr_task_query(frm) {
 
 frappe.ui.form.on("Daily Report", {
 	setup(frm) {
-		// Tasks are limited to the selected project (both the multi-select and the table)
+		// Tasks are limited to the selected project.
+		// "tasks" is a Table MultiSelect (no grid): its query is set on the field itself.
 		frm.set_query("tasks", () => dr_task_query(frm));
-		frm.set_query("task", "tasks", () => dr_task_query(frm));
+		// "work_details" is a normal child table: query on its "task" column.
 		frm.set_query("task", "work_details", () => dr_task_query(frm));
 	},
 
