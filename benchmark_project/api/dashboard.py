@@ -1087,15 +1087,19 @@ def _proj_daily_reports(c):
 		limit_page_length=8,
 	)
 	if recent:
-		counts = dict(
-			frappe.get_all(
-				"Daily Report Task",
-				filters={"parenttype": "Daily Report", "parent": ["in", [r.name for r in recent]]},
-				fields=["parent", "count(name) as n"],
-				group_by="parent",
-				as_list=True,
-			)
-		)
+		# tasks reported per daily report = distinct tasks in its Work Details
+		per_report = {}
+		for row in frappe.get_all(
+			"Daily Report Item",
+			filters={
+				"parenttype": "Daily Report",
+				"parent": ["in", [r.name for r in recent]],
+				"task": ["is", "set"],
+			},
+			fields=["parent", "task"],
+		):
+			per_report.setdefault(row.parent, set()).add(row.task)
+		counts = {name: len(tasks) for name, tasks in per_report.items()}
 		for r in recent:
 			r.tasks = cint(counts.get(r.name))
 

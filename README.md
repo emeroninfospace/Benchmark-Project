@@ -71,4 +71,4 @@ All notifications are bell notifications (Notification Log) with the unread coun
 
 The project's manager is the new *Project Manager* field on Project; if it is empty, all enabled users with the *Projects Manager* role are notified. Nobody is notified about their own action.
 
-**Daily Report** (Supervisor, Projects User and Projects Manager): reported by, date, project, a multi-select of the project's tasks, a Work Details table (task, description, attachment), plus a description and an attachment outside the table. The *Daily Report* shortcuts on the Project Dashboard and Benchmark workspaces show today's count.
+**Daily Report** (Supervisor, Projects User and Projects Manager): reported by, date, project, a Work Details table (task of the project, description, attachment; *Add my open tasks* fills it), plus a description and an attachment outside the table. The *Daily Report* shortcuts on the Project Dashboard and Benchmark workspaces show today's count.
